@@ -43,7 +43,7 @@ class BasePlantationAlgorithm(QgsProcessingAlgorithm):
         if not hasattr(self, '_license_checked'):
             if IS_FREE_VERSION and self.get_minimum_tier() != 'free':
                 self._license_valid = False
-                self._license_msg = "FITUR PRO: Ini adalah versi Community/Free Edition. Silakan unduh versi PRO atau hubungi Admin via WhatsApp (+62 822-5476-0769) untuk aktivasi."
+                self._license_msg = "FITUR PRO: Ini adalah versi Community/Free Edition. Silakan unduh versi PRO di plantationtools.web.id atau hubungi Admin via WhatsApp (+62 851-5622-0008) untuk aktivasi."
                 self._license_info = None
             else:
                 self._license_valid, self._license_msg, self._license_info = SupabaseGuard.check_license("plantation_tools_qgis", self.get_minimum_tier())

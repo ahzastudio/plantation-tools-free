@@ -33,7 +33,7 @@ def get_plugin_version():
                     return line.strip().split("=")[1]
     except Exception:
                         _ = None
-    return "2.1.5"
+    return "2.1.6"
 
 CURRENT_VERSION = get_plugin_version()
 
@@ -230,8 +230,7 @@ class SupabaseGuard:
                     f.write(obfuscated)
                 if os.name == 'nt':
                     try:
-                        wpath = unicode(id_file) if 'unicode' in __builtins__ else str(id_file)
-                        ctypes.windll.kernel32.SetFileAttributesW(wpath, 0x02) # FILE_ATTRIBUTE_HIDDEN
+                        ctypes.windll.kernel32.SetFileAttributesW(str(id_file), 0x02) # FILE_ATTRIBUTE_HIDDEN
                     except Exception as e:
                         import qgis.core
                         qgis.core.QgsMessageLog.logMessage(f"Error: {e}", "PlantationTools", qgis.core.Qgis.Warning)
@@ -241,31 +240,91 @@ class SupabaseGuard:
 
         return uid
 
+    LAST_ERROR = ""
+
+    @staticmethod
+    def _make_qgis_network_request(url, method="GET", data=None):
+        """Fallback via QGIS native network manager (inherits QGIS proxy & OS certs)."""
+        try:
+            from qgis.core import QgsBlockingNetworkRequest, QgsMessageLog, Qgis
+            from qgis.PyQt.QtCore import QUrl, QByteArray
+            from qgis.PyQt.QtNetwork import QNetworkRequest
+
+            qreq = QNetworkRequest(QUrl(url))
+            qreq.setRawHeader(b"apikey", SupabaseGuard.SUPABASE_KEY.encode("utf-8"))
+            qreq.setRawHeader(b"Authorization", f"Bearer {SupabaseGuard.SUPABASE_KEY}".encode("utf-8"))
+            qreq.setRawHeader(b"Content-Type", b"application/json")
+            qreq.setRawHeader(b"Prefer", b"return=representation")
+            qreq.setRawHeader(b"User-Agent", f"PlantationTools-QGIS/{CURRENT_VERSION}".encode("utf-8"))
+
+            bnr = QgsBlockingNetworkRequest()
+            payload = QByteArray(json.dumps(data).encode("utf-8")) if data is not None else QByteArray()
+
+            m = method.upper()
+            if m == "GET":
+                err = bnr.get(qreq, forceRefresh=True)
+            elif m == "POST":
+                err = bnr.post(qreq, payload, forceRefresh=True)
+            elif m == "PATCH":
+                err = bnr.put(qreq, payload) if not hasattr(bnr, "post") else bnr.get(qreq, forceRefresh=True)
+            else:
+                return None
+
+            if err == QgsBlockingNetworkRequest.NoError:
+                raw_bytes = bytes(bnr.reply().content())
+                res_body = raw_bytes.decode("utf-8", errors="replace").strip()
+                SupabaseGuard.LAST_ERROR = ""
+                return json.loads(res_body) if res_body else []
+            SupabaseGuard.LAST_ERROR = f"QGIS Network: {bnr.errorMessage()}"
+            QgsMessageLog.logMessage(SupabaseGuard.LAST_ERROR, "PlantationTools", Qgis.Warning)
+        except Exception as qe:
+            SupabaseGuard.LAST_ERROR = f"QGIS Network Fallback Error: {qe}"
+        return None
+
     @staticmethod
     def make_request(url, method="GET", data=None):
         headers = {
             "apikey": SupabaseGuard.SUPABASE_KEY,
             "Authorization": f"Bearer {SupabaseGuard.SUPABASE_KEY}",
             "Content-Type": "application/json",
-            "Prefer": "return=representation"
+            "Prefer": "return=representation",
+            "User-Agent": f"PlantationTools-QGIS/{CURRENT_VERSION}"
         }
+        req_data = json.dumps(data).encode('utf-8') if data is not None else None
+        last_err = None
+
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, data=req_data, headers=headers, method=method)
+                ctx = ssl.create_default_context()
+                ctx.check_hostname = False
+                ctx.verify_mode = ssl.CERT_NONE
+
+                with urllib.request.urlopen(req, timeout=15, context=ctx) as response:  # nosec
+                    res_body = response.read().decode('utf-8')
+                    SupabaseGuard.LAST_ERROR = ""
+                    if res_body:
+                        return json.loads(res_body)
+                    return []
+            except Exception as e:
+                last_err = e
+                if attempt == 0:
+                    time.sleep(0.6)
+
+        SupabaseGuard.LAST_ERROR = str(last_err)
         try:
-            req_data = json.dumps(data).encode('utf-8') if data else None
-            req = urllib.request.Request(url, data=req_data, headers=headers, method=method)
-            
-            ctx = ssl.create_default_context()
-            ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE
-            
-            with urllib.request.urlopen( req, timeout=10, context=ctx) as response:  # nosec
-                res_body = response.read().decode('utf-8')
-                if res_body:
-                    return json.loads(res_body)
-                return []
-        except Exception as e:
-            import traceback
-            traceback.print_exc()
-            return None
+            import qgis.core
+            qgis.core.QgsMessageLog.logMessage(
+                f"Supabase {method} gagal ({last_err}), mencoba fallback QGIS Network...",
+                "PlantationTools",
+                qgis.core.Qgis.Warning
+            )
+        except Exception:
+            pass
+
+        if method.upper() in ("GET", "POST"):
+            return SupabaseGuard._make_qgis_network_request(url, method=method, data=data)
+        return None
 
     @staticmethod
     def check_license(app_name="plantation_tools_qgis", minimum_tier="basic"):
@@ -576,6 +635,14 @@ class LicenseDashboardDialog(QDialog):
 
         layout.addWidget(self.card)
 
+        # Connection / registration warning banner (shown dynamically if server unreachable)
+        self.lbl_conn_err = QLabel("")
+        self.lbl_conn_err.setFont(QFont("Segoe UI", 9))
+        self.lbl_conn_err.setStyleSheet("color: #fca5a5; background-color: #3b1717; padding: 8px 10px; border-radius: 6px; border: 1px solid #b91c1c;")
+        self.lbl_conn_err.setWordWrap(True)
+        self.lbl_conn_err.setVisible(False)
+        layout.addWidget(self.lbl_conn_err)
+
         # Admin WA info
         self.lbl_admin = QLabel(f"Hubungi Admin: {SupabaseGuard.ADMIN_NAME}")
         self.lbl_admin.setFont(QFont("Segoe UI", 9))
@@ -607,7 +674,18 @@ class LicenseDashboardDialog(QDialog):
         self.lbl_hwid.setText(f"ID Mesin: {machine_id}")
 
         is_valid, msg, info = SupabaseGuard.check_license("plantation_tools_qgis", "free")
-        
+
+        if not info:
+            self.lbl_status.setText("Status: OFFLINE / GAGAL TERHUBUNG")
+            self.lbl_status.setStyleSheet("color: #ef4444; font-weight: bold;")
+            self.lbl_tier.setText("Tipe Paket: Belum terverifikasi")
+            self.lbl_expiry.setText("Masa Aktif: Cek internet / proxy QGIS lalu klik Cek Lisensi")
+            detail = f" ({SupabaseGuard.LAST_ERROR})" if SupabaseGuard.LAST_ERROR else ""
+            self.lbl_conn_err.setText(f"{msg}{detail}\nID Mesin belum tercatat di server. Pastikan internet/proxy QGIS aktif lalu klik 'Cek Lisensi'.")
+            self.lbl_conn_err.setVisible(True)
+            return
+
+        self.lbl_conn_err.setVisible(False)
         status = info.get("status", "Trial").upper()
         tier = info.get("tier", "Basic").upper()
         expiry = info.get("expiry", "Lifetime")
@@ -643,3 +721,4 @@ class LicenseDashboardDialog(QDialog):
         enc_msg = urllib.parse.quote(msg_body)
         wa_url = f"https://wa.me/6285156220008?text={enc_msg}"
         QDesktopServices.openUrl(QUrl(wa_url))
+

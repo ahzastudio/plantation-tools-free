@@ -34,6 +34,7 @@ class DroneMissionPlanner(BasePlantationAlgorithm):
     P_MISSION_TYPE = 'MISSION_TYPE'
     P_AOI = 'AOI'
     P_CORRIDOR_WIDTH = 'CORRIDOR_WIDTH'
+    P_ORBIT_RADIUS = 'ORBIT_RADIUS'
     P_DEM = 'DEM'
     P_AGL = 'AGL'
     P_OVERLAP = 'OVERLAP'
@@ -60,7 +61,7 @@ class DroneMissionPlanner(BasePlantationAlgorithm):
         return 'dronemissionplanner'
 
     def displayName(self):
-        return '21. Drone Mission Planner (Terrain Follow)'
+        return '23. Drone Mission Planner (Terrain Follow)'
 
     def group(self):
         return '05. Infrastructure & Logistics'
@@ -206,7 +207,9 @@ class DroneMissionPlanner(BasePlantationAlgorithm):
         except Exception as e:
             import qgis.core
             qgis.core.QgsMessageLog.logMessage('License Check Error: ' + str(e), 'PlantationTools', qgis.core.Qgis.Warning)
-        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 822-5476-0769) atau link wa.me/6282254760769 untuk Klaim Trial 14-Hari.')
+        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 851-5622-0008) atau link wa.me/6285156220008 untuk aktivasi PRO.')
+
+
 def save_dji_wpml_kmz(out_kmz_path, wgs_pts, agl, side_overlap, front_overlap, speed, gimbal_pitch, rc_lost_action, rc_lost_exec, finish_action, photo_dist):
     import zipfile
     import time

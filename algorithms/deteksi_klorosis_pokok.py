@@ -11,7 +11,13 @@ from qgis.core import (
     QgsProcessingException
 )
 # pyrefly: ignore [missing-import]
-from qgis import processing
+try:
+    from qgis import processing
+except ImportError:
+    try:
+        import processing
+    except ImportError:
+        processing = None
 from .base_algorithm import BasePlantationAlgorithm
 
 class DeteksiKlorosisPokok(BasePlantationAlgorithm):
@@ -30,7 +36,7 @@ class DeteksiKlorosisPokok(BasePlantationAlgorithm):
         return 'deteksiklorosispokok'
 
     def displayName(self):
-        return '15. Deteksi Klorosis Pokok (Hybrid)'
+        return '16. Deteksi Klorosis Pokok (Hybrid)'
 
     def group(self):
         return '03. Agronomy & Planting'
@@ -99,4 +105,4 @@ class DeteksiKlorosisPokok(BasePlantationAlgorithm):
         except Exception as e:
             import qgis.core
             qgis.core.QgsMessageLog.logMessage('License Check Error: ' + str(e), 'PlantationTools', qgis.core.Qgis.Warning)
-        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 822-5476-0769) atau link wa.me/6282254760769 untuk Klaim Trial 14-Hari.')
+        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 851-5622-0008) atau link wa.me/6285156220008 untuk aktivasi PRO.')

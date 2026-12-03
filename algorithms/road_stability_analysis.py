@@ -15,7 +15,13 @@ from qgis.core import (
 )
 from qgis.PyQt.QtCore import QVariant
 from .base_algorithm import BasePlantationAlgorithm
-import processing
+try:
+    from qgis import processing
+except ImportError:
+    try:
+        import processing
+    except ImportError:
+        processing = None
 
 class RoadStabilityAnalysis(BasePlantationAlgorithm):
     P_ROADS = 'ROADS'
@@ -31,7 +37,7 @@ class RoadStabilityAnalysis(BasePlantationAlgorithm):
         return 'roadstabilityanalysis'
 
     def displayName(self):
-        return '20. Road Stability Analysis (Analisis Risiko Jalan)'
+        return '22. Road Stability Analysis (Analisis Risiko Jalan)'
 
     def group(self):
         return '05. Infrastructure & Logistics'
@@ -79,4 +85,4 @@ class RoadStabilityAnalysis(BasePlantationAlgorithm):
         except Exception as e:
             import qgis.core
             qgis.core.QgsMessageLog.logMessage('License Check Error: ' + str(e), 'PlantationTools', qgis.core.Qgis.Warning)
-        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 822-5476-0769) atau link wa.me/6282254760769 untuk Klaim Trial 14-Hari.')
+        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 851-5622-0008) atau link wa.me/6285156220008 untuk aktivasi PRO.')

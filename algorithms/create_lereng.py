@@ -17,7 +17,13 @@ from qgis.core import (
     QgsCoordinateTransformContext
 )
 from qgis.PyQt.QtCore import QVariant
-from qgis import processing
+try:
+    from qgis import processing
+except ImportError:
+    try:
+        import processing
+    except ImportError:
+        processing = None
 from .base_algorithm import BasePlantationAlgorithm
 
 
@@ -58,7 +64,7 @@ class CreateLereng(BasePlantationAlgorithm):
         return 'createlereng'
 
     def displayName(self):
-        return '03. Slope Classification (Klasifikasi Lereng)'
+        return '04. Slope Classification (Klasifikasi Lereng)'
 
     def group(self):
         return '02. Topography & Hydrology'
@@ -148,6 +154,9 @@ class CreateLereng(BasePlantationAlgorithm):
 
     def processAlgorithm(self, parameters, context, feedback):
         # ---- 1. License Check ----------------------------------------- #
+        global processing
+        if processing is None:
+            from qgis import processing
         self.check_license_gate()
 
         # ---- 2. Read Parameters --------------------------------------- #

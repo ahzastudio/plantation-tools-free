@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 from qgis.core import (
     QgsProcessing,
     QgsProcessingAlgorithm,
@@ -24,7 +24,7 @@ class BlockCentroidRouting(BasePlantationAlgorithm):
         return 'blockcentroidrouting'
 
     def displayName(self):
-        return '26. Block Centroid Routing (Kalkulator Jalan via Centroid)'
+        return '28. Block Centroid Routing (Kalkulator Jalan via Centroid)'
 
     def group(self):
         return '07. Analisa Infrastruktur (Jalan & Parit)'
@@ -62,4 +62,4 @@ class BlockCentroidRouting(BasePlantationAlgorithm):
         except Exception as e:
             import qgis.core
             qgis.core.QgsMessageLog.logMessage('License Check Error: ' + str(e), 'PlantationTools', qgis.core.Qgis.Warning)
-        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 822-5476-0769) atau link wa.me/6282254760769 untuk Klaim Trial 14-Hari.')
+        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 851-5622-0008) atau link wa.me/6285156220008 untuk aktivasi PRO.')

@@ -18,7 +18,13 @@ from qgis.core import (
     QgsVectorLayer
 )
 from qgis.PyQt.QtCore import QVariant
-from qgis import processing
+try:
+    from qgis import processing
+except ImportError:
+    try:
+        import processing
+    except ImportError:
+        processing = None
 from .base_algorithm import BasePlantationAlgorithm
 
 class CreateKontur(BasePlantationAlgorithm):
@@ -42,7 +48,7 @@ class CreateKontur(BasePlantationAlgorithm):
         return 'createkontur'
 
     def displayName(self):
-        return '02. Create Contours (Buat Kontur)'
+        return '03. Create Contours (Buat Kontur)'
 
     def group(self):
         return '02. Topography & Hydrology'
@@ -118,6 +124,9 @@ class CreateKontur(BasePlantationAlgorithm):
 
     def processAlgorithm(self, parameters, context, feedback):
         # 1. License Check
+        global processing
+        if processing is None:
+            from qgis import processing
         self.check_license_gate()
         
         # 2. Extract Parameters

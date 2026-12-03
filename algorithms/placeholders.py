@@ -21,8 +21,12 @@ class CheckLicenseStatus(BasePlantationAlgorithm):
     def processAlgorithm(self, parameters, context, feedback):
         import qgis.utils
         from ..license_guard import LicenseDashboardDialog
-        dialog = LicenseDashboardDialog(qgis.utils.iface.mainWindow())
-        dialog.exec()
+        parent = qgis.utils.iface.mainWindow() if qgis.utils.iface else None
+        dialog = LicenseDashboardDialog(parent)
+        if hasattr(dialog, 'exec'):
+            dialog.exec()
+        else:
+            dialog.exec_()
         return {}
 
 # ---------------------------------------------------------------------------
@@ -30,7 +34,7 @@ class CheckLicenseStatus(BasePlantationAlgorithm):
 # ---------------------------------------------------------------------------
 class TraverseToPolygon(BasePlantationAlgorithm):
     def name(self): return 'traversetopolygon'
-    def displayName(self): return '01b. Traverse To Polygon (Survey)'
+    def displayName(self): return '02. Traverse To Polygon (Survey)'
     def groupId(self): return 'land_prep'
     def group(self): return '01. Land Preparation'
     def get_minimum_tier(self): return 'free'
@@ -45,10 +49,10 @@ class TraverseToPolygon(BasePlantationAlgorithm):
 # ---------------------------------------------------------------------------
 class AnalisisAreaKonservasi(BasePlantationAlgorithm):
     def name(self): return 'analisisareakonservasi'
-    def displayName(self): return '29. Analisis Area Konservasi (NKT / Sempadan)'
+    def displayName(self): return '31. Analisis Area Konservasi (NKT / Sempadan)'
     def groupId(self): return 'environment_nkt'
     def group(self): return '08. Analisa Lingkungan & NKT'
-    def get_minimum_tier(self): return 'pro'
+    def get_minimum_tier(self): return 'pro+'
     def createInstance(self): return AnalisisAreaKonservasi()
     def initAlgorithm(self, config=None): pass
     def processAlgorithm(self, parameters, context, feedback):

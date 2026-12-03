@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 
 from qgis.core import (
     QgsProcessing,
@@ -27,7 +27,7 @@ class CalculateSPH(BasePlantationAlgorithm):
         return 'calculatesph'
 
     def displayName(self):
-        return '12. Calculate SPH (Stand Per Hectare)'
+        return '13. Calculate SPH (Stand Per Hectare)'
 
     def group(self):
         return '03. Agronomy & Planting'
@@ -72,4 +72,4 @@ class CalculateSPH(BasePlantationAlgorithm):
         except Exception as e:
             import qgis.core
             qgis.core.QgsMessageLog.logMessage('License Check Error: ' + str(e), 'PlantationTools', qgis.core.Qgis.Warning)
-        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 822-5476-0769) atau link wa.me/6282254760769 untuk Klaim Trial 14-Hari.')
+        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 851-5622-0008) atau link wa.me/6285156220008 untuk aktivasi PRO.')

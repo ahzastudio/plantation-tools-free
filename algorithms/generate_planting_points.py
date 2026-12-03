@@ -42,7 +42,7 @@ class GeneratePlantingPoints(BasePlantationAlgorithm):
         return 'generateplantingpoints'
 
     def displayName(self):
-        return '06. Generate Planting Points (Titik Tanam)'
+        return '07. Generate Planting Points (Titik Tanam)'
 
     def group(self):
         return '03. Agronomy & Planting'
@@ -154,4 +154,4 @@ class GeneratePlantingPoints(BasePlantationAlgorithm):
         except Exception as e:
             import qgis.core
             qgis.core.QgsMessageLog.logMessage('License Check Error: ' + str(e), 'PlantationTools', qgis.core.Qgis.Warning)
-        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 822-5476-0769) atau link wa.me/6282254760769 untuk Klaim Trial 14-Hari.')
+        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 851-5622-0008) atau link wa.me/6285156220008 untuk aktivasi PRO.')

@@ -16,6 +16,10 @@ from qgis.core import (
     QgsMessageLog,
     Qgis
 )
+try:
+    from ..license_guard import CURRENT_VERSION as _PLUGIN_VERSION
+except Exception:
+    _PLUGIN_VERSION = "2.1.6"
 
 class UpdatePlugin(QgsProcessingAlgorithm):
     """
@@ -25,7 +29,7 @@ class UpdatePlugin(QgsProcessingAlgorithm):
     # Kredensial Supabase Otomatis
     SUPABASE_URL = "https://mbfzmvlivyuajmxrecne.supabase.co" 
     SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1iZnptdmxpdnl1YWpteHJlY25lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU0NzgwODQsImV4cCI6MjA4MTA1NDA4NH0.sZltNY30ww2Hb_oopiVDcvXnZRehWRvK2jZZU5MO64s"  # pragma: allowlist secret
-    CURRENT_VERSION = "2.1.5" # Ganti ini saat merilis versi baru
+    CURRENT_VERSION = _PLUGIN_VERSION
 
     def initAlgorithm(self, config=None):
         pass
@@ -43,25 +47,36 @@ class UpdatePlugin(QgsProcessingAlgorithm):
         download_url = ""
         
         try:
-            feedback.pushInfo("Menghubungi server Supabase...")
-            req_ver = urllib.request.Request(
-                f"{self.SUPABASE_URL}/rest/v1/system_config?key=eq.qgis_toolbox_version",
-                headers={"apikey": self.SUPABASE_KEY, "Authorization": f"Bearer {self.SUPABASE_KEY}"}
+            feedback.pushInfo("Memeriksa versi terbaru di GitHub...")
+            req_api = urllib.request.Request(
+                "https://api.github.com/repos/ahzastudio/plantation-releases/releases/latest",
+                headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
             )
-            with urllib.request.urlopen(req_ver, context=ctx, timeout=10) as response:  # nosec
+            with urllib.request.urlopen(req_api, context=ctx, timeout=10) as response:  # nosec
                 data = json.loads(response.read().decode())
-                if data: latest_version = data[0]['value']
                 
-            req_url = urllib.request.Request(
-                f"{self.SUPABASE_URL}/rest/v1/system_config?key=eq.qgis_toolbox_download_url",
-                headers={"apikey": self.SUPABASE_KEY, "Authorization": f"Bearer {self.SUPABASE_KEY}"}
-            )
-            with urllib.request.urlopen(req_url, context=ctx, timeout=10) as response:  # nosec
-                data = json.loads(response.read().decode())
-                if data: download_url = data[0]['value']
+                tag_name = data.get('tag_name', '')
+                if tag_name.startswith('v'):
+                    latest_version = tag_name[1:]
+                else:
+                    latest_version = tag_name
                 
+                # Cari URL download untuk asset ZIP PRO
+                for asset in data.get('assets', []):
+                    asset_name = asset.get('name', '')
+                    if "QGIS_PRO.zip" in asset_name:
+                        download_url = asset.get('browser_download_url')
+                        break
+                
+                # Fallback: jika tidak ada QGIS_PRO.zip, ambil zip pertama
+                if not download_url:
+                    for asset in data.get('assets', []):
+                        if asset.get('name', '').endswith('.zip'):
+                            download_url = asset.get('browser_download_url')
+                            break
+                            
         except Exception as e:
-            feedback.reportError(f"Gagal menghubungi server: {str(e)}")
+            feedback.reportError(f"Gagal menghubungi GitHub: {str(e)}")
             return {}
             
         feedback.pushInfo(f"Versi Anda saat ini : {self.CURRENT_VERSION}")
@@ -161,3 +176,4 @@ class UpdatePlugin(QgsProcessingAlgorithm):
 
     def createInstance(self):
         return UpdatePlugin()
+

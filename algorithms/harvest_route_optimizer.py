@@ -17,7 +17,13 @@ from qgis.core import (
 )
 from qgis.PyQt.QtCore import QVariant
 from .base_algorithm import BasePlantationAlgorithm
-import processing
+try:
+    from qgis import processing
+except ImportError:
+    try:
+        import processing
+    except ImportError:
+        processing = None
 
 class HarvestRouteOptimizer(BasePlantationAlgorithm):
     P_SOURCE = 'SOURCE_POINTS'
@@ -33,7 +39,7 @@ class HarvestRouteOptimizer(BasePlantationAlgorithm):
         return 'harvestrouteoptimizer'
 
     def displayName(self):
-        return '19. Harvest Route Optimizer (Optimasi Rute Panen)'
+        return '21. Harvest Route Optimizer (Optimasi Rute Panen)'
 
     def group(self):
         return '05. Infrastructure & Logistics'
@@ -80,4 +86,4 @@ class HarvestRouteOptimizer(BasePlantationAlgorithm):
         except Exception as e:
             import qgis.core
             qgis.core.QgsMessageLog.logMessage('License Check Error: ' + str(e), 'PlantationTools', qgis.core.Qgis.Warning)
-        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 822-5476-0769) atau link wa.me/6282254760769 untuk Klaim Trial 14-Hari.')
+        raise QgsProcessingException('FITUR PRO: Ini adalah versi Community/Free Edition. Silakan hubungi Admin via WhatsApp (+62 851-5622-0008) atau link wa.me/6285156220008 untuk aktivasi PRO.')

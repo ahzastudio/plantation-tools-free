@@ -25,7 +25,7 @@ class ExportToGeoJSON(BasePlantationAlgorithm):
         return 'exporttogeojson'
 
     def displayName(self):
-        return '22. Export to GeoJSON (WebGIS)'
+        return '24. Export to GeoJSON (WebGIS)'
 
     def group(self):
         return '06. Web & Reporting'
