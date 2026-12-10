@@ -5,7 +5,7 @@ qgisMaximumVersion=4.99.0
 supportsQt6=True
 hasProcessingProvider=yes
 description=Professional Spatial Analysis Tools for Oil Palm Plantations and Infrastructure.
-version=2.1.6
+version=2.1.7
 author=Ahza Studio
 email=admin@ahzastudio.web.id
 about=Professional Spatial Analysis Tools for Oil Palm Plantations. Supports road network analysis, drainage, hydrology, intercropping, planting distance mapping, AI-based palm tree detection, and drone mission planning.
@@ -16,7 +16,12 @@ category=Plugins
 icon=icon.png
 tags=plantation, block, grid, palm oil, roads, cost estimator
 
-changelog=v2.1.6
+changelog=v2.1.7
+    - Fixed QGIS 4.0 / Qt6 strict attribute conversion in 18. AI Tree Counting (Hybrid) (cast X, Y, and attributes to native Python float/int)
+    - Migrated all 24 algorithm QgsField definitions to Qt6-safe QMetaType.Type with QVariant backward compatibility for QGIS 3.16-3.36
+    - Clarified ONNX (onnxruntime, opencv-python) and ExG (scipy) dependencies in tool help and install errors
+
+v2.1.6
     - Fixed QGIS 3.26+ startup compatibility with safe lazy imports and isolated provider loading
     - Unified 04. Plantation Intelligence (AI) groupId and sequential numbering (01-31)
     - Fixed DroneMissionPlanner P_ORBIT_RADIUS and LandClearingDetection Qt6 QVariant/createInstance

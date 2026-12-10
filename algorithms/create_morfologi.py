@@ -16,7 +16,6 @@ from qgis.core import (
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransformContext
 )
-from qgis.PyQt.QtCore import QVariant
 try:
     from qgis import processing
 except ImportError:
@@ -24,7 +23,7 @@ except ImportError:
         import processing
     except ImportError:
         processing = None
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 
 # Morphology classification data (same as legacy ArcGIS Pro version)
@@ -320,11 +319,11 @@ class CreateMorfologi(BasePlantationAlgorithm):
         progress("7. Menambahkan atribut deskriptif dan menyimpan output...")
 
         out_fields = QgsFields()
-        out_fields.append(QgsField('KELAS_SKL',  QVariant.Int,    len=2))
-        out_fields.append(QgsField('BENT_ALAM',  QVariant.String, len=30))
-        out_fields.append(QgsField('KESESUAIAN', QVariant.String, len=50))
-        out_fields.append(QgsField('RISIKO',     QVariant.String, len=20))
-        out_fields.append(QgsField('LUAS_HA',    QVariant.Double, prec=4))
+        out_fields.append(create_qgs_field('KELAS_SKL', "int",    length=2))
+        out_fields.append(create_qgs_field('BENT_ALAM', "string", length=30))
+        out_fields.append(create_qgs_field('KESESUAIAN', "string", length=50))
+        out_fields.append(create_qgs_field('RISIKO', "string", length=20))
+        out_fields.append(create_qgs_field('LUAS_HA', "double", prec=4))
 
         from qgis.core import QgsProcessingUtils
         dissolved_layer = QgsProcessingUtils.mapLayerFromString(dissolved_path, context)

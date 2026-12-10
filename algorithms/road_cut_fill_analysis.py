@@ -15,8 +15,7 @@ from qgis.core import (
     QgsWkbTypes,
     QgsGeometry
 )
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class RoadCutFillAnalysis(BasePlantationAlgorithm):
     P_IN_ROAD = 'IN_ROAD'

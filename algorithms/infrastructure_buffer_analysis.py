@@ -14,7 +14,6 @@ from qgis.core import (
     QgsFields,
     QgsProcessingMultiStepFeedback
 )
-from qgis.PyQt.QtCore import QVariant
 try:
     from qgis import processing
 except ImportError:
@@ -22,7 +21,7 @@ except ImportError:
         import processing
     except ImportError:
         processing = None
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class InfrastructureBufferAnalysis(BasePlantationAlgorithm):
     P_LINES = 'INPUT_LINES'

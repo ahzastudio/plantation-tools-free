@@ -15,7 +15,6 @@ from qgis.core import (
     QgsFeatureRequest,
     QgsProcessingMultiStepFeedback
 )
-from qgis.PyQt.QtCore import QVariant
 from .base_algorithm import BasePlantationAlgorithm
 try:
     from qgis import processing

@@ -13,10 +13,9 @@ from qgis.core import (
     QgsField,
     QgsWkbTypes
 )
-from qgis.PyQt.QtCore import QVariant
 import math
 import string
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class CreateBlockGrid(BasePlantationAlgorithm):
     """
@@ -132,12 +131,12 @@ class CreateBlockGrid(BasePlantationAlgorithm):
 
         # 3. Output Setup
         fields = QgsFields()
-        fields.append(QgsField('BLOCK_ID', QVariant.String, len=20))
-        fields.append(QgsField('ROW_ID', QVariant.Int))
-        fields.append(QgsField('COL_ID', QVariant.String, len=5))
-        fields.append(QgsField('TYPE', QVariant.String, len=20))
-        fields.append(QgsField('LUAS_HA', QVariant.Double))
-        fields.append(QgsField('PETAK', QVariant.String, len=20))
+        fields.append(create_qgs_field('BLOCK_ID', "string", length=20))
+        fields.append(create_qgs_field('ROW_ID', "int"))
+        fields.append(create_qgs_field('COL_ID', "string", length=5))
+        fields.append(create_qgs_field('TYPE', "string", length=20))
+        fields.append(create_qgs_field('LUAS_HA', "double"))
+        fields.append(create_qgs_field('PETAK', "string", length=20))
 
         (sink, dest_id) = self.parameterAsSink(
             parameters, self.P_OUTPUT, context,

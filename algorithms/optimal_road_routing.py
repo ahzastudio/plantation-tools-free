@@ -16,8 +16,7 @@ from qgis.core import (
     QgsProcessingMultiStepFeedback,
     QgsField
 )
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 try:
     from qgis import processing
 except ImportError:

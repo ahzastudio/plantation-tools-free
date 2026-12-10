@@ -33,7 +33,7 @@ def get_plugin_version():
                     return line.strip().split("=")[1]
     except Exception:
                         _ = None
-    return "2.1.6"
+    return "2.1.7"
 
 CURRENT_VERSION = get_plugin_version()
 

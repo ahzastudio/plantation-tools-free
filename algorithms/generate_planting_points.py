@@ -16,9 +16,8 @@ from qgis.core import (
     QgsPointXY,
     QgsGeometry
 )
-from qgis.PyQt.QtCore import QVariant
 import math
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class GeneratePlantingPoints(BasePlantationAlgorithm):
     P_INPUT_POLY = 'INPUT_POLY'

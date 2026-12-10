@@ -15,8 +15,7 @@ from qgis.core import (
     QgsWkbTypes,
     QgsSpatialIndex
 )
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class PlantingDistanceAssessment(BasePlantationAlgorithm):
     P_IN_TREES = 'IN_TREES'

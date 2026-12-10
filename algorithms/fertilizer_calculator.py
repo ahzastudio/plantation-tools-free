@@ -22,8 +22,7 @@ from qgis.core import (
     QgsFields,
     QgsVectorLayer
 )
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class FertilizerCalculator(BasePlantationAlgorithm):
     P_IN_BLOCK = 'IN_BLOCK'

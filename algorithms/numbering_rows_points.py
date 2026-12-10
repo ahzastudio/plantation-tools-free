@@ -12,8 +12,7 @@ from qgis.core import (
     QgsFields,
     QgsField
 )
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class NumberingRowsAndPoints(BasePlantationAlgorithm):
     P_IN_POINTS = 'IN_POINTS'

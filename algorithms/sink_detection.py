@@ -17,7 +17,6 @@ from qgis.core import (
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransformContext
 )
-from qgis.PyQt.QtCore import QVariant
 try:
     from qgis import processing
 except ImportError:
@@ -25,7 +24,7 @@ except ImportError:
         import processing
     except ImportError:
         processing = None
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 
 class SinkDetection(BasePlantationAlgorithm):

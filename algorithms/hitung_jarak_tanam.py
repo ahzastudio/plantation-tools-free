@@ -12,9 +12,8 @@ from qgis.core import (
     QgsField,
     QgsSpatialIndex
 )
-from qgis.PyQt.QtCore import QVariant
 import math
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class HitungJarakTanam(BasePlantationAlgorithm):
     P_IN_POINTS = 'IN_POINTS'

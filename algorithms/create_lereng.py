@@ -16,7 +16,6 @@ from qgis.core import (
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransformContext
 )
-from qgis.PyQt.QtCore import QVariant
 try:
     from qgis import processing
 except ImportError:
@@ -24,7 +23,7 @@ except ImportError:
         import processing
     except ImportError:
         processing = None
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 
 # Slope classification data (same as legacy ArcGIS Pro version)
@@ -326,11 +325,11 @@ class CreateLereng(BasePlantationAlgorithm):
         progress("7. Menambahkan atribut deskriptif dan menyimpan output...")
 
         out_fields = QgsFields()
-        out_fields.append(QgsField('KELAS_SKL',  QVariant.Int,    len=2))
-        out_fields.append(QgsField('KLS_LERENG', QVariant.String, len=5))
-        out_fields.append(QgsField('RENTANG',    QVariant.String, len=10))
-        out_fields.append(QgsField('KATEGORI',   QVariant.String, len=20))
-        out_fields.append(QgsField('LUAS_HA',    QVariant.Double, prec=4))
+        out_fields.append(create_qgs_field('KELAS_SKL', "int",    length=2))
+        out_fields.append(create_qgs_field('KLS_LERENG', "string", length=5))
+        out_fields.append(create_qgs_field('RENTANG', "string", length=10))
+        out_fields.append(create_qgs_field('KATEGORI', "string", length=20))
+        out_fields.append(create_qgs_field('LUAS_HA', "double", prec=4))
 
         from qgis.core import QgsProcessingUtils
         dissolved_layer = QgsProcessingUtils.mapLayerFromString(dissolved_path, context)

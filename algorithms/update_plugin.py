@@ -19,7 +19,7 @@ from qgis.core import (
 try:
     from ..license_guard import CURRENT_VERSION as _PLUGIN_VERSION
 except Exception:
-    _PLUGIN_VERSION = "2.1.6"
+    _PLUGIN_VERSION = "2.1.7"
 
 class UpdatePlugin(QgsProcessingAlgorithm):
     """

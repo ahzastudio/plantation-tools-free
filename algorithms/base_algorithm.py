@@ -1,12 +1,48 @@
 # -*- coding: utf-8 -*-
 
 from qgis.core import (
+    Qgis,
+    QgsField,
     QgsProcessingAlgorithm,
     QgsProcessingException
 )
 from ..license_guard import SupabaseGuard, LicenseDashboardDialog
 
 IS_FREE_VERSION = True
+
+
+def create_qgs_field(name, kind, length=None, prec=None):
+    """Create a QgsField compatible with QGIS 3.16+ (Qt5 QVariant) and QGIS 3.38+/4.x (Qt6 QMetaType)."""
+    kwargs = {}
+    if length is not None:
+        kwargs["len"] = int(length)
+    if prec is not None:
+        kwargs["prec"] = int(prec)
+
+    if getattr(Qgis, "QGIS_VERSION_INT", 0) >= 33800:
+        try:
+            from qgis.PyQt.QtCore import QMetaType
+            if hasattr(QMetaType, "Type"):
+                mt_map = {
+                    "int": QMetaType.Type.Int,
+                    "long": QMetaType.Type.LongLong,
+                    "double": QMetaType.Type.Double,
+                    "string": QMetaType.Type.QString,
+                }
+                if kind in mt_map:
+                    return QgsField(name, mt_map[kind], **kwargs)
+        except Exception:
+            pass
+
+    from qgis.PyQt.QtCore import QVariant
+    qv_map = {
+        "int": QVariant.Int,
+        "long": QVariant.LongLong,
+        "double": QVariant.Double,
+        "string": QVariant.String,
+    }
+    return QgsField(name, qv_map[kind], **kwargs)
+
 
 class BasePlantationAlgorithm(QgsProcessingAlgorithm):
     """

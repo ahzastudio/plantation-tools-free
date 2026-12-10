@@ -14,8 +14,7 @@ from qgis.core import (
     QgsGeometry,
     QgsSpatialIndex
 )
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class HitungJarakTanam(BasePlantationAlgorithm):
     P_IN_TREES = 'IN_TREES'

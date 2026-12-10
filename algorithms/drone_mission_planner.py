@@ -25,8 +25,7 @@ from qgis.core import (
     QgsProject
 )
 # pyrefly: ignore [missing-import]
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 import math
 import uuid
 

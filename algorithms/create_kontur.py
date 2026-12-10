@@ -17,7 +17,6 @@ from qgis.core import (
     QgsWkbTypes,
     QgsVectorLayer
 )
-from qgis.PyQt.QtCore import QVariant
 try:
     from qgis import processing
 except ImportError:
@@ -25,7 +24,7 @@ except ImportError:
         import processing
     except ImportError:
         processing = None
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class CreateKontur(BasePlantationAlgorithm):
     """
@@ -162,9 +161,9 @@ class CreateKontur(BasePlantationAlgorithm):
         feedback.pushInfo("2. Menghitung panjang, memfilter kontur pendek, dan mengisi TYPE/LABEL...")
         
         fields = contour_layer.fields()
-        fields.append(QgsField('TYPE', QVariant.String, len=10))
-        fields.append(QgsField('LABEL', QVariant.String, len=20))
-        fields.append(QgsField('LENGTH_M', QVariant.Double))
+        fields.append(create_qgs_field('TYPE', "string", length=10))
+        fields.append(create_qgs_field('LABEL', "string", length=20))
+        fields.append(create_qgs_field('LENGTH_M', "double"))
 
         # We will filter and calculate in memory before smoothing
         temp_filtered_layer = QgsVectorLayer(f"LineString?crs={contour_layer.crs().authid()}", "Filtered", "memory")

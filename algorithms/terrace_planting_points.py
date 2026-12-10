@@ -16,10 +16,9 @@ from qgis.core import (
     QgsGeometry,
     QgsSpatialIndex
 )
-from qgis.PyQt.QtCore import QVariant
 import math
 import os
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class TerracePlantingPoints(BasePlantationAlgorithm):
     P_IN_LINES = 'IN_LINES'

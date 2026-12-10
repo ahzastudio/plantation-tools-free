@@ -3,7 +3,11 @@
 import os
 import traceback
 from qgis.PyQt.QtGui import QIcon
-from qgis.PyQt.QtWidgets import QAction, QMessageBox
+try:
+    from qgis.PyQt.QtGui import QAction
+except ImportError:
+    from qgis.PyQt.QtWidgets import QAction
+from qgis.PyQt.QtWidgets import QMessageBox
 
 from qgis.core import QgsApplication, QgsMessageLog, Qgis
 from .license_guard import LicenseDashboardDialog, CURRENT_VERSION

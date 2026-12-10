@@ -14,7 +14,6 @@ from qgis.core import (
     QgsVectorFileWriter,
     QgsWkbTypes
 )
-from qgis.PyQt.QtCore import QVariant
 import os
 import random
 try:
@@ -27,7 +26,7 @@ try:
 except ImportError:
     pass
 
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 class GenerateDummyData(BasePlantationAlgorithm):
     P_FOLDER = 'TARGET_FOLDER'
@@ -100,9 +99,9 @@ class GenerateDummyData(BasePlantationAlgorithm):
         block_layer = QgsVectorLayer("Polygon?crs=epsg:32750", "Dummy_Block", "memory")
         pr = block_layer.dataProvider()
         pr.addAttributes([
-            QgsField("BlockID", QVariant.String),
-            QgsField("JML_POKOK", QVariant.Int),
-            QgsField("SPH", QVariant.Double)
+            create_qgs_field("BlockID", "string"),
+            create_qgs_field("JML_POKOK", "int"),
+            create_qgs_field("SPH", "double")
         ])
         block_layer.updateFields()
         

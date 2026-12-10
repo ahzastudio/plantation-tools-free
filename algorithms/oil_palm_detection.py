@@ -13,7 +13,6 @@ from qgis.core import (
     QgsProcessingParameterEnum,
     QgsProcessingParameterFeatureSink,
     QgsProcessingException,
-    QgsField,
     QgsFeature,
     QgsFields,
     QgsGeometry,
@@ -24,8 +23,7 @@ from qgis.core import (
     QgsCoordinateTransform,
     QgsRectangle
 )
-from qgis.PyQt.QtCore import QVariant
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 try:
     from osgeo import gdal
 except ImportError:
@@ -71,7 +69,12 @@ class OilPalmDetection(BasePlantationAlgorithm):
         return OilPalmDetection()
 
     def shortHelpString(self):
-        return "Automatically detects oil palm trees or natural forest canopies using Deep Learning (ONNX) or ExG Hybrid algorithms."
+        return (
+            "Automatically detects oil palm trees or natural forest canopies using Deep Learning (ONNX) or ExG Hybrid algorithms.\n\n"
+            "Dependencies (install via OSGeo4W Shell if missing):\n"
+            "- ONNX profile: python -m pip install onnxruntime opencv-python\n"
+            "- ExG Hybrid profile: python -m pip install scipy"
+        )
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterRasterLayer(
@@ -167,9 +170,10 @@ class OilPalmDetection(BasePlantationAlgorithm):
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # nosec B603
                 feedback.pushInfo("Instalasi berhasil! Memuat ulang modul...")
             except Exception as e:
+                pip_list = " ".join(missing)
                 raise QgsProcessingException(
                     f"Gagal menginstal {missing} secara otomatis. Error: {str(e)}. "
-                    "Silakan buka OSGeo4W Shell dan instal secara manual dengan pip."
+                    f"Silakan buka OSGeo4W Shell dan jalankan: python -m pip install {pip_list}"
                 )
 
     def calculate_iou(self, box1, box2):

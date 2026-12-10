@@ -6,7 +6,7 @@ try:
 except ImportError:
     np = None
 
-from qgis.PyQt.QtCore import QCoreApplication, QVariant
+from qgis.PyQt.QtCore import QCoreApplication
 from qgis.core import (
     QgsProcessing,
     QgsProcessingAlgorithm,
@@ -28,7 +28,7 @@ import sys
 plugin_dir = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 if plugin_dir not in sys.path:
     sys.path.append(plugin_dir)
-from .base_algorithm import BasePlantationAlgorithm
+from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
 def ensure_dependencies(feedback):
     missing = []
