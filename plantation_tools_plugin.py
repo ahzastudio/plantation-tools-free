@@ -77,8 +77,12 @@ class PlantationToolsPlugin:
                         if act.text() == self.menu_name:
                             act.setIcon(icon)
                             break
-            except Exception:
-                pass
+            except Exception as menu_err:
+                QgsMessageLog.logMessage(
+                    f"Gagal mengatur ikon menu induk Plantation Tools: {menu_err}",
+                    "PlantationTools",
+                    Qgis.Warning,
+                )
         except Exception as e:
             QgsMessageLog.logMessage(
                 f"Gagal membuat menu/toolbar Plantation Tools: {e}\n{traceback.format_exc()}",
@@ -106,8 +110,12 @@ class PlantationToolsPlugin:
                 self.iface.removeToolBarIcon(self.action)
             if self.about_action:
                 self.iface.removePluginMenu(self.menu_name, self.about_action)
-        except Exception:
-            pass
+        except Exception as unload_err:
+            QgsMessageLog.logMessage(
+                f"Gagal menghapus menu/ikon Plantation Tools saat unload: {unload_err}",
+                "PlantationTools",
+                Qgis.Warning,
+            )
 
         # 2. Unregister Processing Provider
         try:
@@ -116,8 +124,12 @@ class PlantationToolsPlugin:
                 if registry is not None:
                     registry.removeProvider(self.provider)
                 self.provider = None
-        except Exception:
-            pass
+        except Exception as prov_err:
+            QgsMessageLog.logMessage(
+                f"Gagal melepas Processing Provider Plantation Tools saat unload: {prov_err}",
+                "PlantationTools",
+                Qgis.Warning,
+            )
 
     def run(self, *args):
         dialog = LicenseDashboardDialog(self.iface.mainWindow() if self.iface else None)

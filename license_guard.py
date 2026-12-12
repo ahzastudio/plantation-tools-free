@@ -319,8 +319,8 @@ class SupabaseGuard:
                 "PlantationTools",
                 qgis.core.Qgis.Warning
             )
-        except Exception:
-            pass
+        except Exception as log_err:
+            SupabaseGuard.LAST_ERROR = f"{last_err} ({log_err})"
 
         if method.upper() in ("GET", "POST"):
             return SupabaseGuard._make_qgis_network_request(url, method=method, data=data)

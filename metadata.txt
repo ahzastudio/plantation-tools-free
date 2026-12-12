@@ -2,7 +2,6 @@
 name=Plantation Tools (Community Edition)
 qgisMinimumVersion=3.16.0
 qgisMaximumVersion=4.99.0
-supportsQt6=True
 hasProcessingProvider=yes
 description=Professional Spatial Analysis Tools for Oil Palm Plantations and Infrastructure.
 version=2.1.7
@@ -20,6 +19,7 @@ changelog=v2.1.7
     - Fixed QGIS 4.0 / Qt6 strict attribute conversion in 18. AI Tree Counting (Hybrid) (cast X, Y, and attributes to native Python float/int)
     - Migrated all 24 algorithm QgsField definitions to Qt6-safe QMetaType.Type with QVariant backward compatibility for QGIS 3.16-3.36
     - Clarified ONNX (onnxruntime, opencv-python) and ExG (scipy) dependencies in tool help and install errors
+    - Resolved Bandit B110 security scan findings and removed deprecated supportsQt6 metadata flag
     v2.1.6
     - Fixed QGIS 3.26+ startup compatibility with safe lazy imports and isolated provider loading
     - Unified 04. Plantation Intelligence (AI) groupId and sequential numbering (01-31)

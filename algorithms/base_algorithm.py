@@ -19,20 +19,19 @@ def create_qgs_field(name, kind, length=None, prec=None):
     if prec is not None:
         kwargs["prec"] = int(prec)
 
-    if getattr(Qgis, "QGIS_VERSION_INT", 0) >= 33800:
-        try:
-            from qgis.PyQt.QtCore import QMetaType
-            if hasattr(QMetaType, "Type"):
-                mt_map = {
-                    "int": QMetaType.Type.Int,
-                    "long": QMetaType.Type.LongLong,
-                    "double": QMetaType.Type.Double,
-                    "string": QMetaType.Type.QString,
-                }
-                if kind in mt_map:
-                    return QgsField(name, mt_map[kind], **kwargs)
-        except Exception:
-            pass
+    from qgis.PyQt import QtCore
+    qmeta = getattr(QtCore, "QMetaType", None)
+    qmeta_type = getattr(qmeta, "Type", None) if qmeta is not None else None
+    if getattr(Qgis, "QGIS_VERSION_INT", 0) >= 33800 and qmeta_type is not None:
+        mt_map = {
+            "int": getattr(qmeta_type, "Int", None),
+            "long": getattr(qmeta_type, "LongLong", None),
+            "double": getattr(qmeta_type, "Double", None),
+            "string": getattr(qmeta_type, "QString", None),
+        }
+        target_type = mt_map.get(kind)
+        if target_type is not None:
+            return QgsField(name, target_type, **kwargs)
 
     from qgis.PyQt.QtCore import QVariant
     qv_map = {

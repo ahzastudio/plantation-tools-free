@@ -24,7 +24,8 @@ except ImportError:
 try:
     from osgeo import gdal, osr
 except ImportError:
-    pass
+    gdal = None
+    osr = None
 
 from .base_algorithm import BasePlantationAlgorithm, create_qgs_field
 
